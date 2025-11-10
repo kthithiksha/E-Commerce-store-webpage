@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My E-Commerce Portal</title>
+    <style>
+        /* Basic CSS for structure and readability */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 15px 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+        .main-content {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+            margin-top: 20px;
+        }
+        /* Form Styling */
+        .auth-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 20px 0;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .auth-form button {
+            background-color: #5cb85c;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        /* Dashboard/List Styling */
+        .list-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid #007bff;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Product Items</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#about">About Us</a>
+            <a href="#register" style="float: right;">Register</a>
+            <a href="#login" style="float: right;">Login</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+
+        <section id="home">
+            <h2 class="section-header">🛍️ Welcome to Our E-Commerce Store</h2>
+            <p>Explore our latest collections and best deals!</p>
+            </section>
+
+        <section id="register">
+            <h2 class="section-header">Sign Up</h2>
+            <div class="auth-form">
+                <h3>User Registration</h3>
+                <form onsubmit="return validateRegistration(event);">
+                    <input type="text" id="reg-name" placeholder="Full Name" required>
+                    <input type="email" id="reg-email" placeholder="Email Address" required>
+                    <input type="password" id="reg-password" placeholder="Password (Min 8 characters)" required minlength="8">
+                    <input type="password" id="reg-confirm-password" placeholder="Confirm Password" required>
+                    <p id="reg-error" style="color: red;"></p>
+                    <button type="submit">Register Account</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="login">
+            <h2 class="section-header">Sign In</h2>
+            <div class="auth-form">
+                <h3>User Login</h3>
+                <form onsubmit="return validateLogin(event);">
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <p id="login-error" style="color: red;"></p>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashboard">
+            <h2 class="section-header">👤 User Dashboard & Services</h2>
+
+            <h3>📜 Orders List</h3>
+            <div class="list-item">
+                <strong>Order #ORD1001:</strong> Delivered (Total: $150.00)
+                <p style="font-size: small; color: gray;">Placed on 2025-10-25</p>
+            </div>
+            <div class="list-item">
+                <strong>Order #ORD1002:</strong> Shipped (Total: $45.99)
+                <p style="font-size: small; color: gray;">Tracking: ABC123XYZ</p>
+            </div>
+
+            <h3>💖 Wishlist</h3>
+            <div class="list-item" style="border-left-color: #ffc107;">
+                Product A: Wireless Headphones <a href="#">(Add to Cart)</a>
+            </div>
+            <div class="list-item" style="border-left-color: #ffc107;">
+                Product B: Portable Charger
+            </div>
+
+            <h3>⭐ My Reviews</h3>
+            <div class="list-item" style="border-left-color: #28a745;">
+                Review on Product C: "Great quality, fast shipping! ★★★★★"
+            </div>
+
+            <h3>📞 Customer Care</h3>
+            <p>Need help? Call us at **1800-123-4567** or start a <a href="#">Live Chat</a>.</p>
+            <p><a href="#">View FAQs and Help Center</a></p>
+
+            <h3>⚠️ Reporting Options</h3>
+            <button onclick="alert('Launching Report Form...')">Report an Issue (e.g., Payment error)</button>
+            <button onclick="alert('Flagging inappropriate content...')">Report Product Content</button>
+        </section>
+        
+        <section id="products">
+            <h2 class="section-header">📦 All Products</h2>
+            <p>Product listings will be dynamically inserted here.</p>
+        </section>
+        <section id="contact">
+            <h2 class="section-header">✉️ Contact Us</h2>
+            <p>Fill out the contact form or view our location.</p>
+        </section>
+        <section id="about">
+            <h2 class="section-header">ℹ️ About Us</h2>
+            <p>Information about the company and its mission.</p>
+        </section>
+
+    </div>
+
+    <script>
+        // CLIENT-SIDE VALIDATION SCRIPT (Basic implementation)
+
+        function validateRegistration(event) {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            const errorDiv = document.getElementById('reg-error');
+            errorDiv.textContent = ''; // Clear previous errors
+
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'Error: Passwords do not match.';
+                event.preventDefault();
+                return false;
+            }
+            if (password.length < 8) {
+                // This is also handled by the minlength attribute, but good to double-check
+                errorDiv.textContent = 'Error: Password must be at least 8 characters.';
+                event.preventDefault();
+                return false;
+            }
+            
+            // Basic email regex (can be improved)
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorDiv.textContent = 'Error: Please enter a valid email address.';
+                event.preventDefault();
+                return false;
+            }
+
+            // If validation passes (in a real app, you would send this to the server)
+            alert('Registration Successful (Client-side validation passed)!');
+            // If you want to prevent submission for demo, use:
+            event.preventDefault(); 
+            return false; // Prevent form submission
+        }
+
+        function validateLogin(event) {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const errorDiv = document.getElementById('login-error');
+            errorDiv.textContent = ''; 
+
+            if (email.trim() === '' || password.trim() === '') {
+                errorDiv.textContent = 'Error: Please enter both email and password.';
+                event.preventDefault();
+                return false;
+            }
+            
+            // If validation passes (in a real app, you would check credentials against the server)
+            alert('Login Attempted (Client-side check passed)!');
+            event.preventDefault();
+            return false; // Prevent form submission
+        }
+
+    </script>
+
+</body>
+</html>
